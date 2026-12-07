@@ -18,5 +18,30 @@ namespace ToDo.Infrastructure.Persistence.Entities
         public DbSet<RefreshToken> RefreshTokens { get; set; }
         public DbSet<ActivityLog> ActivityLogs { get; set; }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Apply configurations from the assembly
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ToDoAppDbContext).Assembly);
+
+            // Comment -> ToDoItem (One-to-Many)
+            // Deleting a ToDoItem automatically deletes its comments.
+            modelBuilder.Entity<Comment>()
+                .HasOne(c => c.ToDoItem)
+                .WithMany(t => t.Comments)
+                .HasForeignKey(c => c.ToDoItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Comment -> User (Many-to-One)
+            // Prevent multiple cascade paths.
+            // A User cannot be deleted while comments reference that User.
+            modelBuilder.Entity<Comment>()
+                .HasOne(c => c.User)
+                .WithMany()
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.NoAction);
+        }
+
     }
 }

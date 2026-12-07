@@ -3,7 +3,7 @@
     public class ToDoItem : BaseAuditableEntity
     {
         public Guid ToDoListId { get; set; }
-        public TodoList ToDoList { get; set; }
+        public ToDoList ToDoList { get; set; }
 
         public string Title { get; set; }
         public string Description { get; set; }

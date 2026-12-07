@@ -1,0 +1,2 @@
+- Add-Migration UpdatedDataTypeOfUserTable -Context ToDoAppDbContext -Project ToDo.Infrastructure -StartupProject ToDo.API
+- Update-Database -Context ToDoAppDbContext -Project ToDo.Infrastructure -StartupProject ToDo.API
